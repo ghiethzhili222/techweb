@@ -1,0 +1,12 @@
+<h1>{{ doctor.username }}</h1>
+<p>Licence number: {{ doctor.licence_number }}</p>
+<p>Phone: {{ doctor.phone }}</p>
+
+<h2>Appointments</h2>
+<ul>
+    {% for appointment in appointments %}
+        <li>{{ appointment.appointment_date }} - {{ appointment.patient.username }} ({{ appointment.status }})</li>
+    {% empty %}
+        <li>No appointments.</li>
+    {% endfor %}
+</ul>
