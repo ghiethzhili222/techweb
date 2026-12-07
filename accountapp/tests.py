@@ -138,3 +138,28 @@ class PatientListViewTests(TestCase):
         self.assertFalse(
             appointment.objects.filter(pk=appointment_instance.pk).exists()
         )
+
+    def test_login_page_renders_form(self):
+        response = self.client.get(reverse('login'))
+
+        self.assertEqual(response.status_code, 200)
+        self.assertTemplateUsed(response, 'account/login.html')
+        self.assertContains(response, 'name="username"')
+        self.assertContains(response, 'name="password"')
+
+    def test_logout_clears_session_and_redirects_home(self):
+        self.client.force_login(self.patient)
+
+        response = self.client.post(reverse('logout'))
+
+        self.assertRedirects(response, reverse('home'))
+        self.assertNotIn('_auth_user_id', self.client.session)
+
+    def test_logout_get_shows_confirmation_without_ending_session(self):
+        self.client.force_login(self.patient)
+
+        response = self.client.get(reverse('logout'))
+
+        self.assertEqual(response.status_code, 200)
+        self.assertTemplateUsed(response, 'account/logout_confirm.html')
+        self.assertIn('_auth_user_id', self.client.session)

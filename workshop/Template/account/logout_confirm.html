@@ -1,0 +1,9 @@
+<h1>Log out</h1>
+<p>Are you sure you want to log out?</p>
+
+<form method="post" action="{% url 'logout' %}">
+    {% csrf_token %}
+    <button type="submit">Confirm log out</button>
+</form>
+
+<p><a href="{% url 'listpatientsView' %}">Cancel</a></p>

@@ -1,4 +1,12 @@
-<h1>liste des patients</h1>
+<h1>liste des patients welcome {% if user.is_authenticated %}{{ user.username }}{% else %}Invité{% endif %}</h1>
+{% if user.is_authenticated %}
+    <form method="post" action="{% url 'logout' %}">
+        {% csrf_token %}
+        <button type="submit">Log out</button>
+    </form>
+{% else %}
+    <p><a href="{% url 'login' %}">Log in</a></p>
+{% endif %}
 <ul>
     {% for patient in patients %}
         <li><a href="{% url 'detailPatient' patient.id %}">{{ patient.username }}</a></li>
