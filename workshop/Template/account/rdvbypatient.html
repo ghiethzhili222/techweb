@@ -1,0 +1,24 @@
+<h1>Appointments for {{ patient.username }}</h1>
+<p>National ID: {{ patient.national_id }}</p>
+<p>Phone: {{ patient.phone }}</p>
+
+<h2>Appointments</h2>
+<ul>
+    {% for appointment in appointments %}
+        <li>
+            <p>Date and time: {{ appointment.appointment_date }}</p>
+            <p>Doctor: {{ appointment.doctor.username }}</p>
+            <p>Reason: {{ appointment.reason }}</p>
+            <p>Status: {{ appointment.get_status_display }}</p>
+            <p>Duration: {{ appointment.duration_minutes }} minutes</p>
+            <p><a href="{% url 'updaterdv' appointment.pk %}">Edit appointment</a></p>
+            <p><a href="{% url 'deleterdv' appointment.pk %}">Delete appointment</a></p>
+            {% if appointment.prescription %}
+                <p><a href="{{ appointment.prescription.url }}">View prescription</a></p>
+            {% endif %}
+        </li>
+    {% empty %}
+        <li>No appointments found.</li>
+    {% endfor %}
+</ul>
+<p><a href="{% url 'detailPatient' patient.pk %}">Back to patient details</a></p>

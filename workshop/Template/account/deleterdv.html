@@ -1,0 +1,9 @@
+<h1>Delete appointment</h1>
+<p>Are you sure you want to delete the appointment with {{ object.doctor.username }} on {{ object.appointment_date }}?</p>
+
+<form method="post">
+    {% csrf_token %}
+    <button type="submit">Confirm delete</button>
+</form>
+
+<p><a href="{% url 'mesrdv' object.patient_id %}">Cancel</a></p>

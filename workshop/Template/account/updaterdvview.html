@@ -1,0 +1,10 @@
+<h1>Update appointment</h1>
+<p>Patient: {{ object.patient.username }}</p>
+
+<form method="post">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit">Save changes</button>
+</form>
+
+<p><a href="{% url 'mesrdv' object.patient_id %}">Cancel</a></p>

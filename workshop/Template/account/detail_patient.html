@@ -1,0 +1,9 @@
+<h1>{{ patient.username }}</h1>
+<p>First name: {{ patient.first_name }}</p>
+<p>Last name: {{ patient.last_name }}</p>
+<p>Email: {{ patient.email }}</p>
+<p>National ID: {{ patient.national_id }}</p>
+<p>Phone: {{ patient.phone }}</p>
+<p>Birth date: {{ patient.birth_date }}</p>
+<p><a href="{% url 'mesrdv' patient.pk %}">View appointments</a></p>
+<p><a href="{% url 'listpatients' %}">Back to patients</a></p>
