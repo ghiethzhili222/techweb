@@ -19,10 +19,11 @@ from django.urls import include, path
 from accountapp.views import home, ListDoctors
 from rest_framework.routers import DefaultRouter
 
-from accountapp.views_api import specialtyViewSet
+from accountapp.views_api import doctorViewSet, specialtyViewSet
 
 
 router = DefaultRouter()
+router.register(r'doctors', doctorViewSet) 
 router.register(r'specialities', specialtyViewSet)
 
 urlpatterns = [
