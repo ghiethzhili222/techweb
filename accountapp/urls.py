@@ -9,6 +9,7 @@ from .views import (
     mesrdv,
     deleterdvview,
     logoutView,
+    patientcreationview,
     updaterdvview,
 )
 from django.contrib.auth import views as auth_views
@@ -27,4 +28,7 @@ urlpatterns = [
     path('rdv/<int:pk>/delete/', deleterdvview.as_view(), name='deleterdv'),
     path('login/', auth_views.LoginView.as_view(template_name='account/login.html'), name='login'),
     path('logout/', logoutView.as_view(), name='logout'),
+    path('logout/confirm/', auth_views.LogoutView.as_view(template_name='account/logout_confirm.html'), name='logout_confirm'),
+    path('patients/add/', patientcreationview.as_view(), name='addpatient'),
+    path('patients/register/', patientcreationview.as_view(), name='register'),
 ]

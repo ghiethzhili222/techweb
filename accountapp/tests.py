@@ -21,6 +21,46 @@ class PatientListViewTests(TestCase):
             phone='87654321',
             birth_date=date(1990, 1, 1),
         )
+        self.client.force_login(self.patient)
+
+    def test_account_pages_redirect_anonymous_users_to_login(self):
+        doctor = Doctor.objects.create(
+            username='doctor',
+            password='unused',
+            licence_number='ABC123',
+            phone='12345678',
+        )
+        appointment_instance = appointment.objects.create(
+            reason='Consultation',
+            appointment_date=timezone.now() + timedelta(days=1),
+            doctor=doctor,
+            patient=self.patient,
+        )
+        protected_urls = [
+            reverse('doctors-template'),
+            reverse('listDoctors'),
+            reverse('detailDoctor', args=[doctor.pk]),
+            reverse('listDoctorsView'),
+            reverse('adddoctor'),
+            reverse('mesrdv', args=[self.patient.pk]),
+            reverse('listpatients'),
+            reverse('detailPatient', args=[self.patient.pk]),
+            reverse('listpatientsView'),
+            reverse('updaterdv', args=[appointment_instance.pk]),
+            reverse('deleterdv', args=[appointment_instance.pk]),
+            reverse('addpatient'),
+            reverse('register'),
+        ]
+        self.client.logout()
+
+        for url in protected_urls:
+            with self.subTest(url=url):
+                response = self.client.get(url)
+
+                self.assertEqual(response.status_code, 302)
+                self.assertTrue(
+                    response.url.startswith(f'{reverse("login")}?next=')
+                )
 
     def test_patient_list_links_to_patient_details(self):
         response = self.client.get(reverse('listpatients'))

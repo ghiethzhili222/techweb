@@ -127,5 +127,6 @@ DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 MEDIA_URL = '/media/'
 MEDIA_ROOT = BASE_DIR 
 AUTH_USER_MODEL = 'accountapp.User'
+LOGIN_URL = 'login'
 LOGIN_REDIRECT_URL = 'listpatientsView'
 LOGOUT_REDIRECT_URL = 'home'
