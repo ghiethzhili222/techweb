@@ -39,6 +39,7 @@ INSTALLED_APPS = [
     'django.contrib.staticfiles',
     'accountapp',
     'appointmentapp',
+    'rest_framework'
     
 
 ]
